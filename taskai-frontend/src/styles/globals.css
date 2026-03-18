@@ -1,0 +1,335 @@
+/* ============================================================
+   src/styles/globals.css
+   Global CSS — design tokens, resets, base styles
+   All colors use CSS variables so switching themes is easy
+   ============================================================ */
+
+/* ---------- Google Font import (fallback if index.html fails) ---------- */
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap');
+
+/* ---------- Design Tokens (CSS Variables) ----------
+   Change these variables to retheme the entire app instantly */
+/* ============================================================
+   DARK MODE — Deep navy terminal
+   Inspired by: Linear, Raycast, Vercel
+   Accent: Steel blue — dark, professional, not electric
+============================================================ */
+:root,
+[data-theme="dark"] {
+
+  /* Backgrounds — lighter navy, not pitch black */
+  --bg-primary:      #111827;
+  --bg-secondary:    #1a2332;
+  --bg-card:         #1e2d3d;
+  --bg-elevated:     #243447;
+  --bg-hover:        rgba(255,255,255,0.06);
+  --bg-active:       rgba(255,255,255,0.1);
+  --bg-sidebar:      #0f1a28;
+  --bg-topbar:       rgba(17,24,39,0.92);
+
+  /* Text — much brighter, clearly readable */
+  --text-primary:    #f1f5f9;
+  --text-secondary:  #94a3b8;
+  --text-muted:      #64748b;
+  --text-disabled:   #334155;
+
+  /* Borders — more visible */
+  --border:          rgba(148,163,184,0.15);
+  --border-strong:   rgba(148,163,184,0.25);
+  --border-focus:    rgba(59,130,246,0.5);
+
+  /* Accent — steel blue, dark and professional */
+  --accent:          #3b82f6;
+  --accent-hover:    #2563eb;
+  --accent-dim:      rgba(59,130,246,0.12);
+  --accent-text:     #93c5fd;
+  --accent-strong:   #1d4ed8;
+
+  /* Semantic — desaturated natural tones */
+  --green:           #059669;
+  --green-dim:       rgba(5,150,105,0.12);
+  --green-text:      #6ee7b7;
+  --red:             #dc2626;
+  --red-dim:         rgba(220,38,38,0.12);
+  --red-text:        #fca5a5;
+  --amber:           #d97706;
+  --amber-dim:       rgba(217,119,6,0.12);
+  --amber-text:      #fcd34d;
+  --teal:            #0891b2;
+  --teal-dim:        rgba(8,145,178,0.12);
+  --teal-text:       #67e8f9;
+
+  /* Inputs */
+  --input-bg:        #1a2130;
+  --input-border:    rgba(148,163,184,0.1);
+  --input-hover:     rgba(148,163,184,0.15);
+
+  /* Shadows */
+  --shadow-sm:       0 1px 3px rgba(0,0,0,0.5);
+  --shadow-md:       0 4px 12px rgba(0,0,0,0.6);
+  --shadow-lg:       0 8px 32px rgba(0,0,0,0.7);
+
+  /* Scrollbar */
+  --scrollbar:       rgba(148,163,184,0.1);
+  --scrollbar-hover: rgba(148,163,184,0.2);
+
+  /* Legacy variables — mapped to new system */
+  --color-primary:   #3b82f6;
+  --color-accent:    #3b82f6;
+  --bg-base: var(--bg-primary);
+  --bg-surface: var(--bg-secondary);
+  --border-subtle: var(--border);
+  --border-default: var(--border);
+  --accent-glow: var(--accent-dim);
+  --coral: var(--red);
+}
+
+/* ============================================================
+   LIGHT MODE — Warm paper with navy ink
+   Inspired by: Notion, Bear, iA Writer
+   Accent: Deep navy blue — serious, editorial, trustworthy
+============================================================ */
+[data-theme="light"] {
+
+  /* Backgrounds — warm cream paper */
+  --bg-primary:      #f8f7f4;
+  --bg-secondary:    #f0ede8;
+  --bg-card:         #ffffff;
+  --bg-elevated:     #faf9f7;
+  --bg-hover:        rgba(15,23,42,0.04);
+  --bg-active:       rgba(15,23,42,0.07);
+  --bg-sidebar:      #eeeae3;
+  --bg-topbar:       rgba(248,247,244,0.9);
+
+  /* Text — deep navy ink */
+  --text-primary:    #0f172a;
+  --text-secondary:  #475569;
+  --text-muted:      #94a3b8;
+  --text-disabled:   #cbd5e1;
+
+  /* Borders — warm stone */
+  --border:          rgba(15,23,42,0.08);
+  --border-strong:   rgba(15,23,42,0.14);
+  --border-focus:    rgba(29,78,216,0.4);
+
+  /* Accent — deep navy blue for light backgrounds */
+  --accent:          #1d4ed8;
+  --accent-hover:    #1e40af;
+  --accent-dim:      rgba(29,78,216,0.08);
+  --accent-text:     #1d4ed8;
+  --accent-strong:   #1e3a8a;
+
+  /* Semantic — rich natural tones */
+  --green:           #047857;
+  --green-dim:       rgba(4,120,87,0.08);
+  --green-text:      #065f46;
+  --red:             #b91c1c;
+  --red-dim:         rgba(185,28,28,0.08);
+  --red-text:        #991b1b;
+  --amber:           #b45309;
+  --amber-dim:       rgba(180,83,9,0.08);
+  --amber-text:      #92400e;
+  --teal:            #0e7490;
+  --teal-dim:        rgba(14,116,144,0.08);
+  --teal-text:       #155e75;
+
+  /* Inputs */
+  --input-bg:        #ffffff;
+  --input-border:    rgba(15,23,42,0.1);
+  --input-hover:     rgba(15,23,42,0.07);
+
+  /* Shadows — warm and grounded */
+  --shadow-sm:       0 1px 3px rgba(15,23,42,0.07);
+  --shadow-md:       0 4px 12px rgba(15,23,42,0.09);
+  --shadow-lg:       0 8px 32px rgba(15,23,42,0.11);
+
+  /* Scrollbar */
+  --scrollbar:       rgba(15,23,42,0.12);
+  --scrollbar-hover: rgba(15,23,42,0.2);
+
+  /* Legacy variables — mapped to new system */
+  --color-primary:   #1d4ed8;
+  --color-accent:    #1d4ed8;
+  --bg-base: var(--bg-primary);
+  --bg-surface: var(--bg-secondary);
+  --border-subtle: var(--border);
+  --border-default: var(--border);
+  --accent-glow: var(--accent-dim);
+  --coral: var(--red);
+}
+
+/* Base styles that use variables */
+:root {
+  /* Typography */
+  --font-display: 'Syne', sans-serif;
+  --font-body:    'DM Sans', sans-serif;
+
+  /* Spacing scale */
+  --space-xs:  4px;
+  --space-sm:  8px;
+  --space-md:  16px;
+  --space-lg:  24px;
+  --space-xl:  32px;
+
+  /* Border radius */
+  --radius-sm:  6px;
+  --radius-md:  10px;
+  --radius-lg:  14px;
+  --radius-xl:  20px;
+  --radius-full: 9999px;
+
+  /* Transitions */
+  --transition: 0.18s ease;
+
+  /* Layout dimensions */
+  --sidebar-width: 230px;
+  --topbar-height: 56px;
+}
+
+/* ---------- Reset ---------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  /* Smooth theme transition — only on color properties */
+  transition:
+    background-color 0.2s ease,
+    border-color 0.15s ease,
+    color 0.15s ease,
+    box-shadow 0.2s ease;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden; /* prevent body scroll; panels scroll internally */
+}
+
+/* ---------- Scrollbar ---------- */
+/* Global scrollbar */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-hover);
+}
+
+/* ---------- Typography helpers ---------- */
+.font-display { font-family: var(--font-display); }
+.text-primary   { color: var(--text-primary); }
+.text-secondary { color: var(--text-secondary); }
+.text-muted     { color: var(--text-muted); }
+.text-accent    { color: var(--accent); }
+.text-teal      { color: var(--teal); }
+.text-amber     { color: var(--amber); }
+.text-coral     { color: var(--coral); }
+.text-green     { color: var(--green); }
+
+/* ---------- Utility classes ---------- */
+.flex         { display: flex; }
+.flex-col     { display: flex; flex-direction: column; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.gap-sm       { gap: var(--space-sm); }
+.gap-md       { gap: var(--space-md); }
+.flex-1       { flex: 1; }
+.truncate     { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---------- Button reset ---------- */
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+/* ---------- Input reset ---------- */
+input, textarea, select {
+  font-family: var(--font-body);
+  color: var(--text-primary);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  outline: none;
+  transition: border-color var(--transition);
+  font-size: 13px;
+}
+input:focus, textarea:focus, select:focus {
+  border-color: var(--accent);
+}
+input::placeholder, textarea::placeholder {
+  color: var(--text-muted);
+}
+select option {
+  background: var(--bg-elevated);
+}
+
+/* ---------- Gradient text helper ---------- */
+.gradient-text {
+  background: linear-gradient(135deg, var(--accent), var(--teal));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ---------- Glow effect for accent elements ---------- */
+.glow {
+  box-shadow: 0 0 20px var(--accent-glow);
+}
+
+/* ---------- Card base ---------- */
+.card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-md);
+}
+
+/* ---------- Overlay backdrop ---------- */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(4px);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- Animations ---------- */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideIn {
+  from { transform: translateX(100%); }
+  to   { transform: translateX(0); }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.5; }
+}
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.animate-fadeIn  { animation: fadeIn 0.25s ease forwards; }
+.animate-slideIn { animation: slideIn 0.25s ease forwards; }
+.animate-pulse   { animation: pulse 1.5s ease infinite; }
+.animate-spin    { animation: spin 1s linear infinite; }

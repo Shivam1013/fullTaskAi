@@ -1,0 +1,28 @@
+/* src/components/layout/AppLayout.module.css */
+
+/* The outer grid that splits screen into sidebar + main area */
+.shell {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  background: var(--bg-base);
+  position: relative;
+}
+
+/* Right side: topbar + scrollable page content */
+.right {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;   /* prevents overflow in flex children */
+  overflow: hidden;
+}
+
+/* Scrollable page content area */
+.content {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  position: relative;
+}

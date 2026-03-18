@@ -1,0 +1,190 @@
+/* src/pages/BoardPage.module.css */
+
+.page {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem 1.5rem 0;
+  overflow: hidden;
+}
+
+/* ---- Header ---- */
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  flex-shrink: 0;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+.subtitle { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+
+.headerRight {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.filterSelect {
+  padding: 6px 10px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-default);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-size: 12px;
+  outline: none;
+  cursor: pointer;
+}
+
+.addBtn {
+  padding: 7px 16px;
+  border-radius: var(--radius-md);
+  background: var(--accent);
+  color: white;
+  font-size: 13px;
+  font-weight: 500;
+  font-family: var(--font-body);
+  transition: background var(--transition);
+}
+.addBtn:hover { background: var(--accent-hover); }
+
+/* ---- AI Bar ---- */
+.aiBar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(135deg, var(--accent-dim), var(--teal-dim));
+  border: 1px solid var(--accent-dim);
+  border-radius: var(--radius-lg);
+  padding: 8px 12px;
+  margin-bottom: 1rem;
+  flex-shrink: 0;
+}
+
+.aiBarIcon {
+  font-size: 14px;
+  background: linear-gradient(135deg, var(--accent), var(--teal));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  flex-shrink: 0;
+}
+
+.aiBarInput {
+  flex: 1;
+  background: none;
+  border: none;
+  outline: none;
+  color: var(--text-primary);
+  font-size: 13px;
+  font-family: var(--font-body);
+}
+.aiBarInput::placeholder { color: var(--text-muted); }
+
+.aiBarBtn {
+  padding: 5px 14px;
+  border-radius: var(--radius-full);
+  background: linear-gradient(135deg, var(--accent), var(--teal));
+  color: white;
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: opacity var(--transition);
+  font-family: var(--font-display);
+}
+.aiBarBtn:hover:not(:disabled) { opacity: 0.88; }
+.aiBarBtn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ---- Kanban Board ---- */
+.board {
+  display: flex;
+  gap: 14px;
+  flex: 1;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 1rem;
+}
+
+/* ---- Column ---- */
+.column {
+  flex-shrink: 0;
+  width: 248px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.colHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 4px 10px;
+}
+
+.colDot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.colLabel {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  flex: 1;
+}
+.colCount {
+  font-size: 11px;
+  color: var(--text-muted);
+  background: var(--bg-elevated);
+  border-radius: var(--radius-full);
+  padding: 1px 7px;
+}
+
+/* Scrollable column body */
+.colBody {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 60px;
+  padding-right: 2px;
+  padding-bottom: 4px;
+}
+
+/* Drag-over visual feedback */
+.colBody:empty { border: 2px dashed var(--border-default); border-radius: var(--radius-lg); }
+
+.emptyCol {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 80px;
+  border: 1px dashed var(--border-subtle);
+  border-radius: var(--radius-lg);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* Add task button at bottom of each column */
+.colAddBtn {
+  margin-top: 6px;
+  padding: 7px;
+  border: 1px dashed var(--accent-dim);
+  border-radius: var(--radius-md);
+  background: var(--accent-dim);
+  color: var(--accent-dim);
+  font-size: 12px;
+  font-family: var(--font-body);
+  cursor: pointer;
+  text-align: center;
+  transition: all var(--transition);
+}
+.colAddBtn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-glow);
+}

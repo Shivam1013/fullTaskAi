@@ -1,0 +1,138 @@
+/* src/components/board/TaskCard.module.css */
+
+.card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 10px 12px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  position: relative;
+  animation: fadeIn 0.2s ease forwards;
+}
+.card:hover {
+  border-color: var(--border-default);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+}
+.selected {
+  border-color: var(--accent) !important;
+  background: var(--accent-dim);
+}
+.overdue { border-color: var(--red-dim) !important; }
+
+/* ---- Top row ---- */
+.top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.title {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-primary);
+  line-height: 1.35;
+  flex: 1;
+}
+
+/* Priority badges */
+.prio {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+}
+.prio_high   { background: var(--prio-high-bg);  color: var(--prio-high-text);  border: 1px solid var(--red-dim); }
+.prio_medium { background: var(--prio-med-bg);   color: var(--prio-med-text);   border: 1px solid var(--amber-dim);  }
+.prio_low    { background: var(--prio-low-bg);   color: var(--prio-low-text);   border: 1px solid var(--teal-dim);  }
+
+/* ---- Tags ---- */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 7px;
+}
+.tag {
+  font-size: 10px;
+  padding: 1px 7px;
+  border-radius: var(--radius-full);
+  background: var(--bg-elevated);
+  color: var(--text-muted);
+  border: 1px solid var(--border-subtle);
+}
+
+/* ---- Progress bar ---- */
+.progressWrap {
+  height: 2px;
+  background: var(--bg-elevated);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 7px;
+}
+.progressBar {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.4s ease;
+}
+
+/* ---- Subtasks ---- */
+.subtaskRow {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 6px;
+}
+.subtaskIcon { font-size: 11px; color: var(--text-muted); }
+.subtaskText { font-size: 10px; color: var(--text-muted); }
+
+/* ---- Footer ---- */
+.footer {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+/* AI flag badge */
+.aiFlag {
+  font-size: 9px;
+  background: var(--accent-dim);
+  color: var(--accent);
+  border: 1px solid var(--accent-dim);
+  border-radius: var(--radius-sm);
+  padding: 1px 5px;
+}
+
+/* Due date */
+.date      { font-size: 10px; color: var(--text-muted); }
+.dateOverdue { color: var(--coral) !important; }
+
+/* Stacked assignee avatars */
+.assignees {
+  display: flex;
+  margin-left: auto;
+  position: relative;
+}
+.avatar {
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  font-size: 8px;
+  font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+}
+
+/* Thin green line at bottom when done */
+.doneBar {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 2px;
+  background: var(--green);
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+}

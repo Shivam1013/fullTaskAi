@@ -36,7 +36,6 @@ services:
   - type: web
     name: taskai-frontend
     env: static
-    plan: free
     rootDir: taskai-frontend
     buildCommand: npm install && npm run build
     staticPublishPath: dist

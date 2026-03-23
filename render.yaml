@@ -39,7 +39,7 @@ services:
     plan: free
     rootDir: taskai-frontend
     buildCommand: npm install && npm run build
-    staticPublishDir: dist
+    staticPublishPath: dist
     envVars:
       - key: VITE_API_URL
         fromService:

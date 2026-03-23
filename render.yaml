@@ -1,0 +1,48 @@
+services:
+  # ---------------------------------------------------------------------------
+  # BACKEND: taskai-backend-mongo
+  # ---------------------------------------------------------------------------
+  - type: web
+    name: taskai-backend
+    env: node
+    plan: free
+    rootDir: taskai-backend-mongo
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: MONGO_URI
+        sync: false # User must provide this in Render Dashboard
+      - key: JWT_SECRET
+        generateValue: true
+      - key: REFRESH_TOKEN_SECRET
+        generateValue: true
+      - key: FRONTEND_URL
+        fromService:
+          type: web
+          name: taskai-frontend
+          property: host
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+
+  # ---------------------------------------------------------------------------
+  # FRONTEND: taskai-frontend
+  # ---------------------------------------------------------------------------
+  - type: web
+    name: taskai-frontend
+    env: static
+    plan: free
+    rootDir: taskai-frontend
+    buildCommand: npm install && npm run build
+    staticPublishDir: dist
+    envVars:
+      - key: VITE_API_URL
+        fromService:
+          type: web
+          name: taskai-backend
+          property: host
